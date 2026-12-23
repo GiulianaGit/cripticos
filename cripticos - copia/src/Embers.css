@@ -1,0 +1,35 @@
+.embers {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.embers span {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  filter: blur(0.5px);
+  box-shadow: 0 0 6px currentColor;
+  animation-name: ember-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ember-rise {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  60% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(var(--drift), -110vh) scale(0.3);
+    opacity: 0;
+  }
+}
